@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>eGovKT Launch - Project Index</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#49e619",
+              "brand-green": "#009832",
+              "background-light": "#f6f8f6",
+              "background-dark": "#050a04",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(13, 20, 10, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(73, 230, 25, 0.1);
+        }
+        .preview-image {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .component-card:hover .preview-image {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        .animate-fade-in-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .animate-fade-in-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .animate-fade-in-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .animate-fade-in-up-delay-4 { animation-delay: 0.4s; opacity: 0; }
+        .animate-fade-in-up-delay-5 { animation-delay: 0.5s; opacity: 0; }
+        .animate-fade-in-up-delay-6 { animation-delay: 0.6s; opacity: 0; }
+        .animate-fade-in-up-delay-7 { animation-delay: 0.7s; opacity: 0; }
+        .animate-fade-in-up-delay-8 { animation-delay: 0.8s; opacity: 0; }
+        .animate-fade-in-up-delay-9 { animation-delay: 0.9s; opacity: 0; }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display min-h-screen">
+    <div class="min-h-screen flex flex-col">
+        <header class="relative z-20 flex items-center justify-between px-6 py-5 md:px-10 lg:px-20 border-b border-[#2c4724]/30 backdrop-blur-sm">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-green/20 border border-brand-green/40 text-primary">
+                    <span class="material-symbols-outlined text-2xl">verified</span>
+                </div>
+                <div class="flex flex-col">
+                    <h2 class="text-white text-xl font-bold leading-none tracking-tight">eGovKT</h2>
+                    <span class="text-xs text-primary/80 font-medium tracking-widest uppercase">Project Index</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-gray-400 text-sm font-medium">9 Components</span>
+            </div>
+        </header>
+
+        <main class="flex-grow px-6 py-12 md:px-10 lg:px-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-12 text-center">
+                    <h1 class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-400 tracking-tighter mb-4">
+                        Launch Components
+                    </h1>
+                    <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto">
+                        Navigate through all eGovKT launch landing page components and variations
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_launch_landing_page_1/code.html" 
+                       class="glass-card component-card rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 group animate-fade-in-up">
+                        <div class="relative h-48 bg-gradient-to-br from-brand-green/20 to-primary/10 overflow-hidden">
+                            <img src="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_launch_landing_page_1/screen.png" 
+                                 alt="Launch Landing Page 1" 
+                                 class="w-full h-full object-cover preview-image"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden absolute inset-0 items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary/30">smartphone</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary text-xl">rocket_launch</span>
+                                <h3 class="text-lg font-bold text-white">Launch Landing Page 1</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Countdown animation with reveal transition</p>
+                            <div class="mt-4 flex items-center gap-2 text-primary text-xs font-medium">
+                                <span>View Component</span>
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_launch_landing_page_2/code.html" 
+                       class="glass-card component-card rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 group animate-fade-in-up animate-fade-in-up-delay-1">
+                        <div class="relative h-48 bg-gradient-to-br from-brand-green/20 to-primary/10 overflow-hidden">
+                            <img src="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_launch_landing_page_2/screen.png" 
+                                 alt="Launch Landing Page 2" 
+                                 class="w-full h-full object-cover preview-image"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden absolute inset-0 items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary/30">smartphone</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary text-xl">rocket_launch</span>
+                                <h3 class="text-lg font-bold text-white">Launch Landing Page 2</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Alternative landing page variation</p>
+                            <div class="mt-4 flex items-center gap-2 text-primary text-xs font-medium">
+                                <span>View Component</span>
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_launch_portal/code.html" 
+                       class="glass-card component-card rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 group animate-fade-in-up animate-fade-in-up-delay-2">
+                        <div class="relative h-48 bg-gradient-to-br from-brand-green/20 to-primary/10 overflow-hidden">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary/30">dashboard</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+                                <h3 class="text-lg font-bold text-white">Launch Portal</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Interactive React-based portal with routing</p>
+                            <div class="mt-4 flex items-center gap-2 text-primary text-xs font-medium">
+                                <span>View Component</span>
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_product_overview_reveal_1/code.html" 
+                       class="glass-card component-card rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 group animate-fade-in-up animate-fade-in-up-delay-3">
+                        <div class="relative h-48 bg-gradient-to-br from-brand-green/20 to-primary/10 overflow-hidden">
+                            <img src="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_product_overview_reveal_1/screen.png" 
+                                 alt="Product Overview Reveal 1" 
+                                 class="w-full h-full object-cover preview-image"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden absolute inset-0 items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary/30">visibility</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+                                <h3 class="text-lg font-bold text-white">Product Overview Reveal 1</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">First product reveal animation sequence</p>
+                            <div class="mt-4 flex items-center gap-2 text-primary text-xs font-medium">
+                                <span>View Component</span>
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_product_overview_reveal_2/code.html" 
+                       class="glass-card component-card rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 group animate-fade-in-up animate-fade-in-up-delay-4">
+                        <div class="relative h-48 bg-gradient-to-br from-brand-green/20 to-primary/10 overflow-hidden">
+                            <img src="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_product_overview_reveal_2/screen.png" 
+                                 alt="Product Overview Reveal 2" 
+                                 class="w-full h-full object-cover preview-image"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden absolute inset-0 items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary/30">visibility</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+                                <h3 class="text-lg font-bold text-white">Product Overview Reveal 2</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Second product reveal variation</p>
+                            <div class="mt-4 flex items-center gap-2 text-primary text-xs font-medium">
+                                <span>View Component</span>
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_product_overview_reveal_3/code.html" 
+                       class="glass-card component-card rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 group animate-fade-in-up animate-fade-in-up-delay-5">
+                        <div class="relative h-48 bg-gradient-to-br from-brand-green/20 to-primary/10 overflow-hidden">
+                            <img src="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_product_overview_reveal_3/screen.png" 
+                                 alt="Product Overview Reveal 3" 
+                                 class="w-full h-full object-cover preview-image"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden absolute inset-0 items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary/30">visibility</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+                                <h3 class="text-lg font-bold text-white">Product Overview Reveal 3</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Third product reveal sequence</p>
+                            <div class="mt-4 flex items-center gap-2 text-primary text-xs font-medium">
+                                <span>View Component</span>
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_product_overview_reveal_4/code.html" 
+                       class="glass-card component-card rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 group animate-fade-in-up animate-fade-in-up-delay-6">
+                        <div class="relative h-48 bg-gradient-to-br from-brand-green/20 to-primary/10 overflow-hidden">
+                            <img src="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_product_overview_reveal_4/screen.png" 
+                                 alt="Product Overview Reveal 4" 
+                                 class="w-full h-full object-cover preview-image"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden absolute inset-0 items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary/30">visibility</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+                                <h3 class="text-lg font-bold text-white">Product Overview Reveal 4</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Fourth product reveal variation</p>
+                            <div class="mt-4 flex items-center gap-2 text-primary text-xs font-medium">
+                                <span>View Component</span>
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_reveal_frame_-_glow_burst/code.html" 
+                       class="glass-card component-card rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 group animate-fade-in-up animate-fade-in-up-delay-7">
+                        <div class="relative h-48 bg-gradient-to-br from-brand-green/20 to-primary/10 overflow-hidden">
+                            <img src="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_reveal_frame_-_glow_burst/screen.png" 
+                                 alt="Reveal Frame - Glow Burst" 
+                                 class="w-full h-full object-cover preview-image"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden absolute inset-0 items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary/30">flare</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary text-xl">flare</span>
+                                <h3 class="text-lg font-bold text-white">Reveal Frame - Glow Burst</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Animated glow burst reveal effect</p>
+                            <div class="mt-4 flex items-center gap-2 text-primary text-xs font-medium">
+                                <span>View Component</span>
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_transition_to_overview/code.html" 
+                       class="glass-card component-card rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 group animate-fade-in-up animate-fade-in-up-delay-8">
+                        <div class="relative h-48 bg-gradient-to-br from-brand-green/20 to-primary/10 overflow-hidden">
+                            <img src="stitch_egovkt_launch_landing_page/stitch_egovkt_launch_landing_page/egovkt_transition_to_overview/screen.png" 
+                                 alt="Transition to Overview" 
+                                 class="w-full h-full object-cover preview-image"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden absolute inset-0 items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary/30">transition</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-primary text-xl">transition</span>
+                                <h3 class="text-lg font-bold text-white">Transition to Overview</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Smooth transition animation sequence</p>
+                            <div class="mt-4 flex items-center gap-2 text-primary text-xs font-medium">
+                                <span>View Component</span>
+                                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="relative z-20 flex flex-col md:flex-row items-center justify-between px-6 py-6 border-t border-[#2c4724]/30 bg-[#050a04]/80 backdrop-blur-md">
+            <p class="text-gray-500 text-sm font-medium order-2 md:order-1 mt-4 md:mt-0">
+                © 2024 eGovKT. Powered by Katsina State Government.
+            </p>
+            <div class="flex items-center gap-6 order-1 md:order-2">
+                <span class="text-gray-500 text-xs uppercase tracking-wider font-semibold">Project Index</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
+
+
+

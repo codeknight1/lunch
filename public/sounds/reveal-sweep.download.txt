@@ -1,0 +1,8 @@
+Download this sound file and rename it to: reveal-sweep.mp3
+
+Sources:
+- Mixkit: https://mixkit.co/free-sound-effects/
+- Freesound: https://freesound.org/
+
+Save as: reveal-sweep.mp3 (and optionally reveal-sweep.ogg)
+Place in: public/sounds/

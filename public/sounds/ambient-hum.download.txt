@@ -1,0 +1,8 @@
+Download this sound file and rename it to: ambient-hum.mp3
+
+Sources:
+- Mixkit: https://mixkit.co/free-sound-effects/
+- Freesound: https://freesound.org/
+
+Save as: ambient-hum.mp3 (and optionally ambient-hum.ogg)
+Place in: public/sounds/

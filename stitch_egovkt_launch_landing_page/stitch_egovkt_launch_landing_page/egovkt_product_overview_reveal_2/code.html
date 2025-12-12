@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>eGovKT Countdown Frame - 2</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-green": "#009832", // Katsina green
+                        "background-dark": "#0E1A14", // Deep charcoal/green
+                        "card-dark": "#16261D",
+                        "text-dim": "#C1D5C8",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "mono": ["monospace", "ui-monospace", "SFMono-Regular"] 
+                    },
+                    backgroundImage: {
+                        'glow-radial': 'radial-gradient(circle, rgba(0, 152, 50, 0.3) 0%, rgba(14, 26, 20, 0) 70%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>.text-glow-strong {
+            text-shadow: 0 0 40px rgba(0, 152, 50, 0.8), 0 0 80px rgba(0, 152, 50, 0.4);
+        }
+        .tech-rain-icon {
+            text-shadow: 0 0 10px rgba(0, 152, 50, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-text-dim font-display antialiased h-screen w-screen overflow-hidden flex flex-col items-center justify-center relative select-none">
+<div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-background-dark via-transparent to-background-dark z-10"></div>
+<div class="grid grid-cols-6 md:grid-cols-8 lg:grid-cols-12 h-full w-full opacity-30">
+<div class="flex flex-col items-center justify-around h-full pt-10 border-r border-brand-green/5">
+<span class="material-symbols-outlined text-brand-green/60 text-xl tech-rain-icon">memory</span>
+<span class="material-symbols-outlined text-brand-green/30 text-lg">code</span>
+<span class="material-symbols-outlined text-brand-green/70 text-2xl tech-rain-icon">qr_code</span>
+</div>
+<div class="hidden md:flex flex-col items-center justify-start gap-32 h-full pt-32 border-r border-brand-green/5">
+<span class="material-symbols-outlined text-brand-green/40 text-lg">security</span>
+<span class="material-symbols-outlined text-brand-green/60 text-xl tech-rain-icon">lock</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-48 h-full border-r border-brand-green/5">
+<span class="material-symbols-outlined text-brand-green/50 text-2xl tech-rain-icon">fingerprint</span>
+<span class="material-symbols-outlined text-brand-green/30 text-lg">verified</span>
+</div>
+<div class="hidden lg:flex flex-col items-center justify-end gap-24 h-full pb-20 border-r border-brand-green/5">
+<span class="material-symbols-outlined text-brand-green/70 text-xl tech-rain-icon">database</span>
+<span class="material-symbols-outlined text-brand-green/40 text-lg">dns</span>
+</div>
+<div class="col-span-2 md:col-span-2 lg:col-span-4 flex items-center justify-center relative">
+<span class="material-symbols-outlined absolute top-[15%] left-[20%] text-brand-green/20 text-sm">transgender</span>
+<span class="material-symbols-outlined absolute bottom-[20%] right-[15%] text-brand-green/20 text-sm">data_object</span>
+</div>
+<div class="hidden lg:flex flex-col items-center justify-start gap-40 h-full pt-10 border-l border-brand-green/5">
+<span class="material-symbols-outlined text-brand-green/60 text-xl tech-rain-icon">lan</span>
+<span class="material-symbols-outlined text-brand-green/30 text-lg">hub</span>
+</div>
+<div class="flex flex-col items-center justify-around h-full pb-10 border-l border-brand-green/5">
+<span class="material-symbols-outlined text-brand-green/40 text-2xl">public</span>
+<span class="material-symbols-outlined text-brand-green/70 text-xl tech-rain-icon">language</span>
+</div>
+<div class="hidden md:flex flex-col items-center justify-center gap-36 h-full border-l border-brand-green/5">
+<span class="material-symbols-outlined text-brand-green/50 text-lg tech-rain-icon">shield</span>
+<span class="material-symbols-outlined text-brand-green/30 text-xl">policy</span>
+</div>
+<div class="flex flex-col items-center justify-start gap-24 h-full pt-20 border-l border-brand-green/5">
+<span class="material-symbols-outlined text-brand-green/60 text-xl tech-rain-icon">api</span>
+<span class="material-symbols-outlined text-brand-green/40 text-lg">terminal</span>
+<span class="material-symbols-outlined text-brand-green/70 text-2xl tech-rain-icon">webhook</span>
+</div>
+</div>
+</div>
+<div class="relative z-20 flex flex-col items-center justify-center scale-100">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-glow-radial blur-[100px] opacity-80 pointer-events-none mix-blend-screen"></div>
+<div class="relative z-10">
+<h1 class="text-[20rem] sm:text-[24rem] md:text-[28rem] leading-[0.8] font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white via-brand-green to-brand-green text-glow-strong tracking-tighter transform translate-y-4">
+                2
+            </h1>
+</div>
+<div class="mt-12 flex flex-col items-center gap-4 relative z-20">
+<div class="flex items-center gap-4 text-brand-green tracking-[0.4em] font-mono text-xs md:text-sm font-bold uppercase opacity-90 drop-shadow-[0_0_5px_rgba(0,152,50,0.8)]">
+<span class="material-symbols-outlined text-base animate-pulse">lock_open</span>
+                Initializing Secure Protocol
+                <span class="material-symbols-outlined text-base animate-pulse">lock_open</span>
+</div>
+<div class="w-72 md:w-96 h-2 bg-[#0A110D] rounded-full overflow-hidden border border-brand-green/30 shadow-[0_0_15px_rgba(0,152,50,0.2)]">
+<div class="h-full w-[65%] bg-brand-green relative shadow-[0_0_20px_#009832]">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-white shadow-[0_0_10px_white]"></div>
+</div>
+</div>
+<div class="flex justify-between w-72 md:w-96 text-[10px] text-brand-green/70 font-mono tracking-widest uppercase">
+<span>System_Ready</span>
+<span>Wait...</span>
+</div>
+</div>
+</div>
+<div class="absolute top-0 left-0 p-8 z-30 hidden md:block opacity-60">
+<div class="flex items-start gap-4">
+<div class="h-16 w-[1px] bg-gradient-to-b from-brand-green to-transparent"></div>
+<div class="flex flex-col gap-1">
+<span class="text-brand-green font-mono text-xs tracking-widest">SEQ_02</span>
+<span class="text-text-dim/50 font-mono text-[10px]">LAUNCH_INITIATED</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 p-8 z-30 hidden md:block opacity-60">
+<div class="flex items-end gap-4 text-right">
+<div class="flex flex-col gap-1">
+<span class="text-brand-green font-mono text-xs tracking-widest">eGovKT PLATFORM</span>
+<span class="text-text-dim/50 font-mono text-[10px]">SECURE_CONNECTION: TRUE</span>
+</div>
+<div class="h-16 w-[1px] bg-gradient-to-t from-brand-green to-transparent"></div>
+</div>
+</div>
+<div class="absolute inset-0 pointer-events-none z-40 bg-[radial-gradient(circle_at_center,transparent_20%,#0E1A14_120%)] mix-blend-multiply"></div>
+<div class="absolute inset-0 pointer-events-none z-50 opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMwMDAiLz4KPC9zdmc+')]"></div>
+
+</body></html>

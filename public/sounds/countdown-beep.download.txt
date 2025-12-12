@@ -1,0 +1,8 @@
+Download this sound file and rename it to: countdown-beep.mp3
+
+Sources:
+- Mixkit: https://mixkit.co/free-sound-effects/
+- Freesound: https://freesound.org/
+
+Save as: countdown-beep.mp3 (and optionally countdown-beep.ogg)
+Place in: public/sounds/

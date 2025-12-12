@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eGovKT Launch | Transforming Governance Through Smart Digital Access</title>
+    <meta name="description" content="eGovKT - Digital governance platform for Katsina State">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="app">
+        <div id="rain-container" class="rain-container" aria-hidden="true"></div>
+        
+        <div id="launch-screen" class="launch-screen">
+            <div class="launch-content">
+                <button 
+                    id="launch-button" 
+                    class="launch-button"
+                    aria-label="Tap to launch eGovKT"
+                    tabindex="0"
+                >
+                    <span class="button-glow"></span>
+                    <span class="button-text">TAP TO LAUNCH</span>
+                    <span class="button-icon" aria-hidden="true">rocket_launch</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="countdown-screen" class="countdown-screen" aria-live="polite" aria-atomic="true">
+            <div id="countdown-overlay" class="countdown-overlay">
+                <div id="countdown-3" class="countdown-number">3</div>
+                <div id="countdown-2" class="countdown-number">2</div>
+                <div id="countdown-1" class="countdown-number">1</div>
+            </div>
+        </div>
+
+        <div id="reveal-screen" class="reveal-screen">
+            <div class="reveal-content">
+                <h1 id="product-name" class="product-name">eGovKT</h1>
+                <p id="product-tagline" class="product-tagline">Transforming Governance Through Smart Digital Access.</p>
+                <div id="cta-buttons" class="cta-buttons">
+                    <a href="https://egovkt.com.ng" class="cta-button cta-primary" aria-label="Enter eGovKT Platform">
+                        <span>Enter Platform</span>
+                        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                    </a>
+                    <button class="cta-button cta-secondary" aria-label="Learn more about eGovKT">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-ambient" preload="auto" loop>
+        <source src="../public/sounds/ambient-hum.wav" type="audio/wav">
+        <source src="../public/sounds/ambient-hum.mp3" type="audio/mpeg">
+        <source src="../public/sounds/ambient-hum.ogg" type="audio/ogg">
+    </audio>
+
+    <audio id="audio-hover" preload="auto">
+        <source src="../public/sounds/hover-bleep.wav" type="audio/wav">
+        <source src="../public/sounds/hover-bleep.mp3" type="audio/mpeg">
+        <source src="../public/sounds/hover-bleep.ogg" type="audio/ogg">
+    </audio>
+
+    <audio id="audio-click" preload="auto">
+        <source src="../public/sounds/click.mp3" type="audio/mpeg">
+        <source src="../public/sounds/click.wav" type="audio/wav">
+        <source src="../public/sounds/click.ogg" type="audio/ogg">
+    </audio>
+
+    <audio id="audio-countdown" preload="auto">
+        <source src="../public/sounds/countdown-beep.wav" type="audio/wav">
+        <source src="../public/sounds/countdown-beep.mp3" type="audio/mpeg">
+        <source src="../public/sounds/countdown-beep.ogg" type="audio/ogg">
+    </audio>
+
+    <audio id="audio-launch" preload="auto">
+        <source src="../public/sounds/launch-whoosh.wav" type="audio/wav">
+        <source src="../public/sounds/launch-whoosh.mp3" type="audio/mpeg">
+        <source src="../public/sounds/launch-whoosh.ogg" type="audio/ogg">
+    </audio>
+
+    <audio id="audio-reveal" preload="auto">
+        <source src="../public/sounds/reveal-sweep.wav" type="audio/wav">
+        <source src="../public/sounds/reveal-sweep.mp3" type="audio/mpeg">
+        <source src="../public/sounds/reveal-sweep.ogg" type="audio/ogg">
+    </audio>
+
+    <script src="main.js"></script>
+</body>
+</html>
+
+
+

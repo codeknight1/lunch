@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>eGovKT Countdown Frame - 1</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#49e619", 
+                        "katsina-green": "#009832", 
+                        "background-dark": "#0E1A14", 
+                        "card-dark": "#16261D",
+                        "text-light": "#F4FFF7", 
+                        "text-dim": "#C1D5C8", 
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    backgroundImage: {
+                        'vignette': 'radial-gradient(circle, transparent 40%, #0E1A14 100%)',
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glitch-text {
+            position: relative;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: "1";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        .glitch-text::before {
+            color: #00ff55;
+            z-index: -1;
+            transform: translate(-2px, -2px);
+            opacity: 0.3;
+            filter: blur(1px);
+        }
+        .glitch-text::after {
+            color: #004d1a;
+            z-index: -2;
+            transform: translate(2px, 2px);
+            opacity: 0.3;
+            filter: blur(1px);
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-text-dim font-display antialiased overflow-hidden h-screen w-screen flex flex-col items-center justify-center relative">
+<div class="absolute inset-0 overflow-hidden pointer-events-none z-0 opacity-20">
+<span class="material-symbols-outlined absolute top-[-5%] left-[5%] text-4xl text-katsina-green opacity-40">gavel</span>
+<span class="material-symbols-outlined absolute top-[25%] left-[5%] text-2xl text-katsina-green opacity-20">fingerprint</span>
+<span class="material-symbols-outlined absolute top-[65%] left-[5%] text-3xl text-katsina-green opacity-60">lock</span>
+<span class="material-symbols-outlined absolute top-[10%] left-[15%] text-xl text-katsina-green opacity-30">public</span>
+<span class="material-symbols-outlined absolute top-[45%] left-[15%] text-4xl text-katsina-green opacity-50">dns</span>
+<span class="material-symbols-outlined absolute top-[85%] left-[15%] text-2xl text-katsina-green opacity-20">verified_user</span>
+<span class="material-symbols-outlined absolute top-[5%] left-[28%] text-3xl text-katsina-green opacity-40">account_balance</span>
+<span class="material-symbols-outlined absolute top-[55%] left-[28%] text-xl text-katsina-green opacity-20">description</span>
+<span class="material-symbols-outlined absolute top-[20%] left-[40%] text-2xl text-katsina-green opacity-30">cloud_done</span>
+<span class="material-symbols-outlined absolute top-[70%] left-[40%] text-5xl text-katsina-green opacity-10">shield</span>
+<span class="material-symbols-outlined absolute top-[15%] left-[60%] text-3xl text-katsina-green opacity-40">memory</span>
+<span class="material-symbols-outlined absolute top-[60%] left-[60%] text-xl text-katsina-green opacity-20">router</span>
+<span class="material-symbols-outlined absolute top-[5%] left-[75%] text-4xl text-katsina-green opacity-50">lan</span>
+<span class="material-symbols-outlined absolute top-[45%] left-[75%] text-2xl text-katsina-green opacity-30">database</span>
+<span class="material-symbols-outlined absolute top-[90%] left-[75%] text-3xl text-katsina-green opacity-40">vpn_key</span>
+<span class="material-symbols-outlined absolute top-[30%] left-[88%] text-2xl text-katsina-green opacity-20">badge</span>
+<span class="material-symbols-outlined absolute top-[75%] left-[88%] text-5xl text-katsina-green opacity-30">policy</span>
+</div>
+<div class="absolute inset-0 bg-vignette pointer-events-none z-0"></div>
+<div class="relative z-10 flex flex-col items-center justify-center transform scale-105"> 
+<div class="relative">
+<h1 class="glitch-text text-[18rem] md:text-[30rem] font-extrabold leading-none text-katsina-green drop-shadow-[0_0_80px_rgba(0,152,50,0.7)] select-none tracking-tighter mix-blend-screen">
+            1
+        </h1>
+</div>
+<div class="mt-4 md:mt-0 flex flex-col items-center gap-4">
+<div class="flex items-center gap-3">
+<span class="h-2 w-2 rounded-full bg-primary animate-pulse shadow-[0_0_10px_#49e619]"></span>
+<span class="text-katsina-green font-mono text-sm md:text-lg tracking-[0.3em] uppercase font-bold drop-shadow-[0_0_10px_rgba(0,152,50,0.5)]">
+                Launch Sequence Initiated
+            </span>
+<span class="h-2 w-2 rounded-full bg-primary animate-pulse shadow-[0_0_10px_#49e619]"></span>
+</div>
+<div class="w-64 h-1 bg-[#16261D] rounded-full overflow-hidden border border-white/5 mt-4">
+<div class="h-full w-[98%] bg-gradient-to-r from-katsina-green to-primary shadow-[0_0_15px_#49e619]"></div>
+</div>
+<p class="text-xs text-text-dim/40 font-mono mt-2 tracking-widest">eGovKT v1.0.0 - KATSINA STATE</p>
+</div>
+</div>
+<div class="absolute inset-0 pointer-events-none z-20 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,3px_100%] opacity-20"></div>
+
+</body></html>

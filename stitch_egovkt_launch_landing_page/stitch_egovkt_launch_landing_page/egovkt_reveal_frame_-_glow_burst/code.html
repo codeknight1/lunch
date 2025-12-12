@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>eGovKT Reveal Frame - Glow Burst</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#009933",
+                        "background-light": "#f5f8f6",
+                        "background-dark": "#0f2316",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for the glow effects that are tricky with standard Tailwind utilities */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(0, 153, 51, 0.5);
+        }
+        .glow-box {
+            box-shadow: 0 0 40px rgba(0, 153, 51, 0.3);
+        }
+        .particle {
+            position: absolute;
+            opacity: 0.8;
+            border-radius: 4px; /* rounded-md equivalent */
+        }
+        /* Simulating the z-depth blur */
+        .blur-depth-1 { filter: blur(1px); }
+        .blur-depth-2 { filter: blur(3px); }
+        .blur-depth-3 { filter: blur(6px); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden">
+<!-- Top Navbar -->
+<div class="fixed top-0 left-0 w-full z-50 bg-background-dark/90 backdrop-blur-md border-b border-[#204b2e]">
+<div class="layout-container flex justify-center w-full">
+<div class="flex w-full max-w-[1280px] items-center justify-between px-6 py-4 md:px-10">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 text-primary">
+<svg class="w-full h-full drop-shadow-[0_0_8px_rgba(0,153,51,0.6)]" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] glow-text">eGovKT</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+<div class="flex items-center gap-9">
+<a class="text-white/80 hover:text-white hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Home</a>
+<a class="text-white/80 hover:text-white hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">About</a>
+<a class="text-white/80 hover:text-white hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Services</a>
+<a class="text-white/80 hover:text-white hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Contact</a>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary hover:bg-green-600 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em] shadow-[0_0_15px_rgba(0,153,51,0.5)]">
+<span class="truncate">Login</span>
+</button>
+</div>
+<!-- Mobile Menu Icon -->
+<div class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Hero Reveal Section -->
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center bg-background-dark overflow-hidden pt-20">
+<!-- Layer 0: Radial Gradient Background Base -->
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#003311] via-background-dark to-black opacity-80 z-0"></div>
+<!-- Layer 1: Tech Rain (Paused Background Icons) -->
+<div class="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none select-none">
+<!-- Scattering random icons with low opacity to simulate rain -->
+<span class="material-symbols-outlined absolute text-white/5 text-4xl top-[10%] left-[10%] rotate-12">gavel</span>
+<span class="material-symbols-outlined absolute text-white/5 text-6xl top-[20%] left-[80%] -rotate-12">fingerprint</span>
+<span class="material-symbols-outlined absolute text-white/10 text-3xl top-[60%] left-[15%] rotate-45">verified_user</span>
+<span class="material-symbols-outlined absolute text-white/5 text-5xl top-[80%] left-[70%] -rotate-6">description</span>
+<span class="material-symbols-outlined absolute text-white/5 text-4xl top-[40%] left-[90%] rotate-12">account_balance</span>
+<span class="material-symbols-outlined absolute text-white/5 text-3xl top-[15%] left-[40%] -rotate-12">cloud_queue</span>
+<span class="material-symbols-outlined absolute text-white/10 text-5xl top-[75%] left-[30%] rotate-6">security</span>
+<span class="material-symbols-outlined absolute text-white/5 text-4xl top-[5%] left-[60%] -rotate-45">grid_view</span>
+<span class="material-symbols-outlined absolute text-white/5 text-6xl bottom-[10%] right-[10%] rotate-12">language</span>
+</div>
+<!-- Layer 2: The Glow Burst (Particles) -->
+<div class="absolute inset-0 w-full h-full z-10 pointer-events-none flex items-center justify-center">
+<!-- Central intense glow -->
+<div class="absolute w-[300px] h-[300px] bg-primary rounded-full blur-[100px] opacity-30"></div>
+<div class="absolute w-[150px] h-[150px] bg-white rounded-full blur-[60px] opacity-20"></div>
+<!-- Particles spreading out (Simulated Digital Confetti) -->
+<!-- Inner Ring (Bright, Clear) -->
+<div class="particle bg-white w-2 h-2 top-[48%] left-[52%]"></div>
+<div class="particle bg-primary w-3 h-3 top-[45%] left-[48%] rotate-45"></div>
+<div class="particle bg-[#8dcea3] w-2 h-2 top-[53%] left-[49%]"></div>
+<div class="particle bg-primary w-4 h-4 top-[51%] left-[53%] -rotate-12"></div>
+<!-- Mid Ring (Slightly varied size) -->
+<div class="particle bg-primary/80 w-3 h-3 top-[35%] left-[60%] rotate-12"></div>
+<div class="particle bg-white/60 w-1 h-1 top-[65%] left-[40%]"></div>
+<div class="particle bg-primary/70 w-2 h-2 top-[30%] left-[45%] blur-depth-1"></div>
+<div class="particle bg-[#8dcea3]/80 w-3 h-3 top-[70%] left-[55%] -rotate-45"></div>
+<div class="particle bg-primary/90 w-2 h-2 top-[40%] left-[25%]"></div>
+<div class="particle bg-white/40 w-1 h-1 top-[60%] left-[75%]"></div>
+<!-- Outer Ring (Blurred, Depth) -->
+<div class="particle bg-primary/40 w-6 h-6 top-[20%] left-[20%] blur-depth-2 rotate-90"></div>
+<div class="particle bg-primary/30 w-4 h-4 top-[80%] left-[80%] blur-depth-2"></div>
+<div class="particle bg-[#8dcea3]/20 w-8 h-8 top-[10%] left-[70%] blur-depth-3 rotate-45"></div>
+<div class="particle bg-primary/20 w-5 h-5 top-[85%] left-[15%] blur-depth-3 -rotate-12"></div>
+<!-- Random scattered bits -->
+<div class="particle bg-white/80 w-1 h-1 top-[42%] left-[43%]"></div>
+<div class="particle bg-primary w-1 h-1 top-[56%] left-[58%]"></div>
+<div class="particle bg-[#8dcea3] w-2 h-2 top-[33%] left-[52%] rotate-45"></div>
+</div>
+<!-- Layer 3: Central Content -->
+<div class="relative z-20 flex flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto">
+<!-- Emblem/Icon Emerging -->
+<div class="mb-8 relative group">
+<div class="absolute -inset-4 bg-primary rounded-full blur-2xl opacity-40 group-hover:opacity-60 transition duration-1000"></div>
+<div class="relative bg-background-dark/50 border border-primary/30 p-6 rounded-2xl backdrop-blur-sm glow-box">
+<span class="material-symbols-outlined text-6xl text-primary drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">
+                        verified
+                    </span>
+</div>
+</div>
+<!-- Headlines -->
+<h1 class="text-white text-5xl md:text-7xl font-black leading-tight tracking-[-0.033em] mb-4 drop-shadow-2xl">
+                Governance, <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-[#8dcea3]">Reimagined.</span>
+</h1>
+<h2 class="text-[#8dcea3] text-lg md:text-xl font-normal leading-relaxed max-w-2xl mb-10 tracking-wide opacity-90">
+                Welcome to the new standard of digital governance for Nigeria. <br class="hidden md:block"/> Secure, transparent, and built for the future.
+            </h2>
+<!-- Call to Action -->
+<div class="flex flex-col sm:flex-row gap-4 items-center">
+<button class="relative group flex items-center justify-center min-w-[200px] h-12 px-6 bg-transparent border border-primary/50 text-white text-base font-bold rounded-lg overflow-hidden transition-all hover:border-primary hover:shadow-[0_0_20px_rgba(0,153,51,0.4)]">
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-primary/20 transition-colors"></div>
+<span class="relative z-10 flex items-center gap-2">
+                        Proceed to Dashboard
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</button>
+<button class="text-[#8dcea3] hover:text-white text-sm font-medium px-4 py-2 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">play_circle</span>
+                    Watch Reveal
+                </button>
+</div>
+</div>
+<!-- Vignette Overlay for focus -->
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_40%,#0f2316_100%)] z-10"></div>
+</div>
+<!-- Stats / Trust Indicators (Optional bridge to content) -->
+<div class="w-full bg-[#0f2316] border-t border-[#204b2e] py-10 z-20 relative">
+<div class="layout-container flex justify-center px-6">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 w-full max-w-[960px] text-center">
+<div class="flex flex-col items-center gap-2">
+<span class="text-3xl font-bold text-white">100%</span>
+<span class="text-xs text-[#8dcea3] uppercase tracking-wider">Digital Uptime</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-3xl font-bold text-white">24/7</span>
+<span class="text-xs text-[#8dcea3] uppercase tracking-wider">Public Access</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-3xl font-bold text-white">Secure</span>
+<span class="text-xs text-[#8dcea3] uppercase tracking-wider">Data Protection</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-3xl font-bold text-white">Fast</span>
+<span class="text-xs text-[#8dcea3] uppercase tracking-wider">Processing</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="flex flex-col gap-6 px-5 py-12 text-center bg-background-dark border-t border-[#204b2e] z-20 relative">
+<div class="flex flex-wrap items-center justify-center gap-6">
+<a class="text-[#8dcea3] hover:text-white transition-colors text-base font-normal leading-normal min-w-40" href="#">Privacy Policy</a>
+<a class="text-[#8dcea3] hover:text-white transition-colors text-base font-normal leading-normal min-w-40" href="#">Terms of Service</a>
+<a class="text-[#8dcea3] hover:text-white transition-colors text-base font-normal leading-normal min-w-40" href="#">Accessibility</a>
+</div>
+<div class="flex flex-wrap justify-center gap-6 mt-4">
+<a class="group" href="#">
+<div class="text-[#8dcea3] group-hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full border border-transparent hover:border-[#204b2e] hover:bg-[#1a3a25]">
+<span class="material-symbols-outlined">public</span>
+</div>
+</a>
+<a class="group" href="#">
+<div class="text-[#8dcea3] group-hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full border border-transparent hover:border-[#204b2e] hover:bg-[#1a3a25]">
+<span class="material-symbols-outlined">share</span>
+</div>
+</a>
+<a class="group" href="#">
+<div class="text-[#8dcea3] group-hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full border border-transparent hover:border-[#204b2e] hover:bg-[#1a3a25]">
+<span class="material-symbols-outlined">rss_feed</span>
+</div>
+</a>
+</div>
+<div class="mt-4">
+<p class="text-[#8dcea3] text-sm font-normal leading-normal">© 2024 eGovKT. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

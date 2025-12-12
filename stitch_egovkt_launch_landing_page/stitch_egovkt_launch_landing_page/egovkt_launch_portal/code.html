@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>eGovKT Launch Portal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#49e619", // Brighter green for highlights
+              "brand-green": "#009832", // Deep Katsina green
+              "background-light": "#f6f8f6",
+              "background-dark": "#050a04", // Very dark green/black
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"],
+              "poppins": ["Poppins", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            animation: {
+                'fall-slow': 'fall 15s linear infinite',
+                'fall-medium': 'fall 10s linear infinite',
+                'fall-fast': 'fall 7s linear infinite',
+                'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                'count-3': 'countdown 1s cubic-bezier(0.25, 1, 0.5, 1) 0s forwards',
+                'count-2': 'countdown 1s cubic-bezier(0.25, 1, 0.5, 1) 1.2s forwards',
+                'count-1': 'countdown 1s cubic-bezier(0.25, 1, 0.5, 1) 2.4s forwards',
+                'intro-shake': 'shake 0.6s ease-in-out 3.2s forwards',
+                'reveal-overlay': 'reveal-mask 0.8s ease-out 3.4s forwards',
+                'content-in': 'content-fade 1.5s ease-out 3.4s forwards',
+                'glow-burst': 'glow-expand 1.2s ease-out 3.2s forwards',
+                'icons-in': 'fade-in-icons 2s ease-out 3.8s forwards'
+            },
+            keyframes: {
+                fall: {
+                    '0%': { transform: 'translateY(-10vh)', opacity: '0' },
+                    '10%': { opacity: '0.4' },
+                    '90%': { opacity: '0.4' },
+                    '100%': { transform: 'translateY(110vh)', opacity: '0' },
+                },
+                'pulse-glow': {
+                    '0%, 100%': { 
+                        boxShadow: '0 0 15px rgba(73, 230, 25, 0.5), 0 0 30px rgba(0, 152, 50, 0.3)' 
+                    },
+                    '50%': { 
+                        boxShadow: '0 0 25px rgba(73, 230, 25, 0.8), 0 0 50px rgba(0, 152, 50, 0.5)' 
+                    },
+                },
+                countdown: {
+                    '0%': { opacity: '0', transform: 'scale(0.5) translate(-50%, -50%)', transformOrigin: 'top left' },
+                    '20%': { opacity: '1', transform: 'scale(1) translate(-50%, -50%)', transformOrigin: 'top left' },
+                    '60%': { opacity: '1', transform: 'scale(1) translate(-50%, -50%)', transformOrigin: 'top left' },
+                    '100%': { opacity: '0', transform: 'scale(1.5) translate(-50%, -50%)', transformOrigin: 'top left' },
+                },
+                shake: {
+                    '0%, 100%': { transform: 'translateX(0)' },
+                    '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-3px)' },
+                    '20%, 40%, 60%, 80%': { transform: 'translateX(3px)' },
+                },
+                'reveal-mask': {
+                    '0%': { opacity: '1', visibility: 'visible' },
+                    '99%': { opacity: '0', visibility: 'visible' },
+                    '100%': { opacity: '0', visibility: 'hidden' },
+                },
+                'content-fade': {
+                    '0%': { opacity: '0', transform: 'translateY(20px) scale(0.98)', filter: 'blur(4px)' },
+                    '100%': { opacity: '1', transform: 'translateY(0) scale(1)', filter: 'blur(0)' },
+                },
+                'glow-expand': {
+                    '0%': { opacity: '0', transform: 'scale(0)' },
+                    '20%': { opacity: '0.8', transform: 'scale(1)' },
+                    '100%': { opacity: '0', transform: 'scale(3)' },
+                },
+                'fade-in-icons': {
+                    '0%': { opacity: '0' },
+                    '100%': { opacity: '0.4' }
+                }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        /* Shared Styles */
+        .falling-icon {
+            position: absolute;
+            top: -100px;
+            color: #009832;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .falling-icon:nth-child(2n) { color: #49e619; opacity: 0.15; }
+        
+        /* Positioning logic for falling icons */
+        .falling-icon:nth-child(1) { left: 5%; animation-delay: 0s; font-size: 48px; }
+        .falling-icon:nth-child(2) { left: 15%; animation-delay: 2s; font-size: 32px; filter: blur(1px); }
+        .falling-icon:nth-child(3) { left: 25%; animation-delay: 5s; font-size: 64px; }
+        .falling-icon:nth-child(4) { left: 35%; animation-delay: 1s; font-size: 40px; }
+        .falling-icon:nth-child(5) { left: 45%; animation-delay: 7s; font-size: 56px; filter: blur(2px); }
+        .falling-icon:nth-child(6) { left: 55%; animation-delay: 3s; font-size: 36px; }
+        .falling-icon:nth-child(7) { left: 65%; animation-delay: 6s; font-size: 48px; filter: blur(1px); }
+        .falling-icon:nth-child(8) { left: 75%; animation-delay: 4s; font-size: 72px; }
+        .falling-icon:nth-child(9) { left: 85%; animation-delay: 1.5s; font-size: 42px; }
+        .falling-icon:nth-child(10) { left: 95%; animation-delay: 5.5s; font-size: 50px; filter: blur(2px); }
+        .falling-icon:nth-child(11) { left: 10%; animation-delay: 8s; font-size: 38px; }
+        .falling-icon:nth-child(12) { left: 20%; animation-delay: 3.5s; font-size: 55px; }
+        .falling-icon:nth-child(13) { left: 30%; animation-delay: 9s; font-size: 28px; filter: blur(1px); }
+        .falling-icon:nth-child(14) { left: 40%; animation-delay: 1.2s; font-size: 60px; }
+        .falling-icon:nth-child(15) { left: 50%; animation-delay: 6.5s; font-size: 45px; }
+        .falling-icon:nth-child(16) { left: 60%; animation-delay: 2.8s; font-size: 34px; filter: blur(2px); }
+        .falling-icon:nth-child(17) { left: 70%; animation-delay: 7.2s; font-size: 68px; }
+        .falling-icon:nth-child(18) { left: 80%; animation-delay: 0.5s; font-size: 30px; }
+        .falling-icon:nth-child(19) { left: 90%; animation-delay: 4.5s; font-size: 52px; }
+        
+        .glass-panel {
+            background: rgba(13, 20, 10, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(73, 230, 25, 0.1);
+        }
+
+        .countdown-num {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#152211] dark:text-white font-display overflow-hidden min-h-screen relative">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate } = ReactRouterDOM;
+
+        // --- Shared Components ---
+
+        const FallingIcons = ({ animate = "normal" }) => {
+            // Reusing the structure from both screens, adapting animations slightly based on context if needed
+            // Default animations are applied directly via classNames as per source CSS
+            return (
+                <div className={`absolute inset-0 overflow-hidden pointer-events-none select-none z-0 ${animate === "delayed" ? "opacity-0 animate-icons-in" : "opacity-40"}`}>
+                    <span className="material-symbols-outlined falling-icon animate-fall-medium">smartphone</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-slow">database</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-fast">security</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-medium">account_balance</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-slow">cloud_queue</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-fast">hub</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-medium">laptop_chromebook</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-slow">dns</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-fast">shield</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-medium">fingerprint</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-slow">gavel</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-medium">public</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-fast">token</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-slow">verified_user</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-medium">memory</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-fast">router</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-slow">wifi</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-medium">policy</span>
+                    <span className="material-symbols-outlined falling-icon animate-fall-fast">admin_panel_settings</span>
+                </div>
+            );
+        };
+
+        const Header = () => (
+            <header className="relative z-20 flex items-center justify-between px-6 py-5 md:px-10 lg:px-20 border-b border-[#2c4724]/30 backdrop-blur-sm">
+                <div className="flex items-center gap-4">
+                    <div className="flex items-center justify-center w-10 h-10 rounded-full bg-brand-green/20 border border-brand-green/40 text-primary">
+                        <span className="material-symbols-outlined text-2xl">verified</span>
+                    </div>
+                    <div className="flex flex-col">
+                        <h2 className="text-white text-xl font-bold leading-none tracking-tight">eGovKT</h2>
+                        <span className="text-xs text-primary/80 font-medium tracking-widest uppercase">Official Portal</span>
+                    </div>
+                </div>
+                <div className="hidden md:flex items-center gap-8">
+                    <a className="text-gray-300 hover:text-primary transition-colors text-sm font-medium" href="#">Help Center</a>
+                    <a className="text-gray-300 hover:text-primary transition-colors text-sm font-medium" href="#">Government Login</a>
+                    <div className="w-px h-6 bg-[#2c4724]"></div>
+                    <div className="flex items-center gap-3">
+                        <div className="bg-center bg-no-repeat bg-cover rounded-full w-8 h-8 ring-2 ring-brand-green/30" 
+                             style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDC4DLBAiXYphvIeahHQiKVSFFGkeNFg-YauMvwH4mmVtgyjYAj2YUw2FWD09u7NfN7RTWEeFqJrIOeZYLwU1JwGZ7Tg7Gyfvl4HD62o0vhNaoxWEBin6-6GHOyKVe-S7kHhkrD3OT3Ao5awfWll9XK1c6uenalVltXQEs6Ho9aismkwparZ3lOvfZ1IZE8edXzfwTaSj_5SnhZ3GpqGOFgzPfIISjPrc7YViVjspOOrKnD4bjaAaG2u63MlwxDtmLTYpPmHx22VCHD")'}}
+                             aria-label="Katsina Coat of Arms">
+                        </div>
+                    </div>
+                </div>
+                <button className="md:hidden text-white hover:text-primary">
+                    <span className="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </header>
+        );
+
+        const Footer = () => (
+            <footer className="relative z-20 flex flex-col md:flex-row items-center justify-between px-6 py-6 border-t border-[#2c4724]/30 bg-[#050a04]/80 backdrop-blur-md">
+                <p className="text-gray-500 text-sm font-medium order-2 md:order-1 mt-4 md:mt-0">
+                    © 2024 eGovKT. Powered by Katsina State Government.
+                </p>
+                <div className="flex items-center gap-6 order-1 md:order-2">
+                    <a className="text-gray-500 hover:text-primary transition-colors text-xs uppercase tracking-wider font-semibold" href="#">Privacy Policy</a>
+                    <a className="text-gray-500 hover:text-primary transition-colors text-xs uppercase tracking-wider font-semibold" href="#">Terms of Service</a>
+                    <a className="text-gray-500 hover:text-primary transition-colors text-xs uppercase tracking-wider font-semibold" href="#">Accessibility</a>
+                </div>
+            </footer>
+        );
+
+        const SystemOnlineBadge = () => (
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-green/10 border border-brand-green/30 text-primary text-xs font-bold tracking-widest uppercase mb-2">
+                <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                </span>
+                System Online
+            </div>
+        );
+
+        const HeroContent = () => (
+            <div className="flex flex-col items-center gap-4">
+                <SystemOnlineBadge />
+                <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-400 tracking-tighter drop-shadow-lg">
+                    DIGITAL<br/>
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-brand-green">KATSINA</span>
+                </h1>
+                <p className="text-gray-400 text-lg md:text-xl font-normal max-w-xl mx-auto leading-relaxed mt-2">
+                    A secure, transparent, and efficient digital infrastructure empowering the future of governance.
+                </p>
+            </div>
+        );
+
+        const FeaturePills = () => (
+            <div className="flex flex-wrap justify-center gap-4 mt-12 md:mt-20 opacity-80">
+                <div className="glass-panel px-5 py-3 rounded-xl flex items-center gap-3">
+                    <span className="material-symbols-outlined text-primary">lock_person</span>
+                    <div className="flex flex-col text-left">
+                        <span className="text-white text-sm font-bold">Secure ID</span>
+                        <span className="text-gray-400 text-xs">Biometric Verification</span>
+                    </div>
+                </div>
+                <div className="glass-panel px-5 py-3 rounded-xl flex items-center gap-3">
+                    <span className="material-symbols-outlined text-primary">account_balance_wallet</span>
+                    <div className="flex flex-col text-left">
+                        <span className="text-white text-sm font-bold">Payments</span>
+                        <span className="text-gray-400 text-xs">Seamless Transactions</span>
+                    </div>
+                </div>
+                <div className="glass-panel px-5 py-3 rounded-xl flex items-center gap-3">
+                    <span className="material-symbols-outlined text-primary">assured_workload</span>
+                    <div className="flex flex-col text-left">
+                        <span className="text-white text-sm font-bold">Governance</span>
+                        <span className="text-gray-400 text-xs">Transparent Records</span>
+                    </div>
+                </div>
+            </div>
+        );
+
+        // --- Page Components ---
+
+        // Screen 1: Standard Launch Page (Landing)
+        const LaunchPage = () => {
+            const navigate = useNavigate();
+
+            return (
+                <div className="flex flex-col min-h-screen relative font-display">
+                    <FallingIcons animate="normal" />
+                    
+                    {/* Radial Gradient Overlay */}
+                    <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_#050a04_90%)] pointer-events-none"></div>
+
+                    <Header />
+
+                    <main className="flex-grow flex flex-col items-center justify-center relative z-10 px-4 w-full">
+                        <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-10">
+                            
+                            <div className="animate-in fade-in zoom-in duration-1000">
+                                <HeroContent />
+                            </div>
+
+                            {/* Central Action */}
+                            <div className="relative group mt-8">
+                                <div className="absolute -inset-4 bg-brand-green/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                                <button 
+                                    onClick={() => navigate('/countdown')}
+                                    className="relative z-10 flex items-center gap-4 px-10 py-6 md:px-12 md:py-7 rounded-full bg-gradient-to-r from-[#009832] to-[#007a28] hover:to-[#009832] text-white font-bold text-xl md:text-2xl tracking-wide shadow-lg hover:scale-105 transition-all duration-300 animate-pulse-glow border border-primary/30"
+                                >
+                                    <span className="material-symbols-outlined text-3xl md:text-4xl">rocket_launch</span>
+                                    <span>TAP TO LAUNCH</span>
+                                </button>
+                            </div>
+
+                            <FeaturePills />
+                        </div>
+                    </main>
+
+                    <Footer />
+                </div>
+            );
+        };
+
+        // Screen 2: Countdown + Reveal Page
+        const CountdownPage = () => {
+            // Note: This page uses the Poppins font family as per instructions in Screen 2
+            
+            return (
+                <div className="bg-background-dark font-poppins min-h-screen relative overflow-hidden">
+                    {/* Countdown Overlay */}
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background-dark pointer-events-none animate-reveal-overlay">
+                        <div className="countdown-num text-[15rem] md:text-[25rem] font-black text-brand-green/90 leading-none opacity-0 animate-count-3" style={{textShadow: "0 0 40px rgba(0,152,50,0.5)"}}>3</div>
+                        <div className="countdown-num text-[15rem] md:text-[25rem] font-black text-brand-green/90 leading-none opacity-0 animate-count-2" style={{textShadow: "0 0 40px rgba(0,152,50,0.5)"}}>2</div>
+                        <div className="countdown-num text-[15rem] md:text-[25rem] font-black text-brand-green/90 leading-none opacity-0 animate-count-1" style={{textShadow: "0 0 40px rgba(0,152,50,0.5)"}}>1</div>
+                        
+                        {/* Glow Burst */}
+                        <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+                            <div className="w-full h-full max-w-2xl max-h-2xl rounded-full bg-gradient-to-r from-brand-green to-primary opacity-0 blur-3xl animate-glow-burst"></div>
+                        </div>
+                    </div>
+
+                    {/* Main Content Reveal */}
+                    <div className="relative w-full min-h-screen flex flex-col animate-intro-shake">
+                        <FallingIcons animate="delayed" />
+                        
+                        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_#050a04_90%)] pointer-events-none"></div>
+                        
+                        <div className="flex-grow flex flex-col w-full opacity-0 animate-content-in">
+                            <Header />
+                            
+                            <main className="flex-grow flex flex-col items-center justify-center relative z-10 px-4 w-full">
+                                <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-10">
+                                    <HeroContent />
+                                    
+                                    <div className="relative group mt-8">
+                                        <div className="absolute -inset-4 bg-brand-green/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                                        {/* Since this is the destination of the "Launch", maybe this button does something else or links back, 
+                                            but keeping visual consistency with Screen 2 */}
+                                        <button className="relative z-10 flex items-center gap-4 px-10 py-6 md:px-12 md:py-7 rounded-full bg-gradient-to-r from-[#009832] to-[#007a28] hover:to-[#009832] text-white font-bold text-xl md:text-2xl tracking-wide shadow-lg hover:scale-105 transition-all duration-300 animate-pulse-glow border border-primary/30">
+                                            <span className="material-symbols-outlined text-3xl md:text-4xl">rocket_launch</span>
+                                            <span>TAP TO LAUNCH</span>
+                                        </button>
+                                    </div>
+
+                                    <FeaturePills />
+                                </div>
+                            </main>
+
+                            <Footer />
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <Routes>
+                        <Route path="/" element={<LaunchPage />} />
+                        <Route path="/countdown" element={<CountdownPage />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
